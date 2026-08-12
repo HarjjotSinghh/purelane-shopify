@@ -1,0 +1,126 @@
+{%- comment -%}
+  Combo card. Included products: metafield list first, then block product pickers.
+{%- endcomment -%}
+{%- liquid
+  assign included = product.metafields.purelane.included_products.value
+  assign captions = product.metafields.purelane.item_captions.value
+  assign flag_text = flag | default: product.metafields.purelane.flag.value
+  assign featured_flag = featured
+  if product.metafields.purelane.highlight.value == true
+    assign featured_flag = true
+  endif
+  assign variant = product.selected_or_first_available_variant
+  assign compare = variant.compare_at_price | default: 0
+  assign save = 0
+  if compare > variant.price
+    assign save = compare | minus: variant.price
+  endif
+  assign form_id = 'pl-combo-' | append: section.id | append: '-' | append: product.id
+  assign fallback_items = '' | split: ''
+-%}
+
+<article class="pl-glass pl-combo{% if featured_flag %} is-featured{% endif %}">
+  <div class="pl-combo__tray">
+    {%- if save_label != blank -%}
+      <span class="pl-combo__save">{{ save_label }}</span>
+    {%- elsif save > 0 -%}
+      <span class="pl-combo__save">You save {{ save | money }}</span>
+    {%- endif -%}
+    {%- if flag_text != blank -%}
+      <span class="pl-combo__flag">{{ flag_text }}</span>
+    {%- endif -%}
+    <div class="pl-stack">
+      {%- if included != blank and included.size > 0 -%}
+        {%- for item in included -%}
+          {%- if forloop.index > 1 -%}
+            <span class="pl-stack__plus" aria-hidden="true">+</span>
+          {%- endif -%}
+          <span class="pl-stack__it">
+            {% render 'purelane-product-media', product: item, sizes: '80px' %}
+            <span>
+              {%- if captions[forloop.index0] != blank -%}
+                {{ captions[forloop.index0] }}
+              {%- else -%}
+                {{ item.title }}
+              {%- endif -%}
+            </span>
+          </span>
+        {%- endfor -%}
+      {%- else -%}
+        {%- liquid
+          assign rendered = 0
+        -%}
+        {%- if item_1 != blank -%}
+          <span class="pl-stack__it">
+            {% render 'purelane-product-media', product: item_1, sizes: '80px' %}
+            <span>{{ caption_1 | default: item_1.title }}</span>
+          </span>
+          {%- assign rendered = 1 -%}
+        {%- endif -%}
+        {%- if item_2 != blank -%}
+          {%- if rendered > 0 -%}<span class="pl-stack__plus" aria-hidden="true">+</span>{%- endif -%}
+          <span class="pl-stack__it">
+            {% render 'purelane-product-media', product: item_2, sizes: '80px' %}
+            <span>{{ caption_2 | default: item_2.title }}</span>
+          </span>
+          {%- assign rendered = rendered | plus: 1 -%}
+        {%- endif -%}
+        {%- if item_3 != blank -%}
+          {%- if rendered > 0 -%}<span class="pl-stack__plus" aria-hidden="true">+</span>{%- endif -%}
+          <span class="pl-stack__it">
+            {% render 'purelane-product-media', product: item_3, sizes: '80px' %}
+            <span>{{ caption_3 | default: item_3.title }}</span>
+          </span>
+          {%- assign rendered = rendered | plus: 1 -%}
+        {%- endif -%}
+        {%- if item_4 != blank -%}
+          {%- if rendered > 0 -%}<span class="pl-stack__plus" aria-hidden="true">+</span>{%- endif -%}
+          <span class="pl-stack__it">
+            {% render 'purelane-product-media', product: item_4, sizes: '80px' %}
+            <span>{{ caption_4 | default: item_4.title }}</span>
+          </span>
+          {%- assign rendered = rendered | plus: 1 -%}
+        {%- endif -%}
+        {%- if item_5 != blank -%}
+          {%- if rendered > 0 -%}<span class="pl-stack__plus" aria-hidden="true">+</span>{%- endif -%}
+          <span class="pl-stack__it">
+            {% render 'purelane-product-media', product: item_5, sizes: '80px' %}
+            <span>{{ caption_5 | default: item_5.title }}</span>
+          </span>
+          {%- assign rendered = rendered | plus: 1 -%}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="pl-combo__body">
+    <h3>{{ product.title }}</h3>
+    {%- liquid
+      assign count = product.metafields.purelane.item_count.value | default: included.size | default: rendered
+    -%}
+    {%- if count > 0 -%}
+      <div class="pl-combo__cnt">{{ count }} products</div>
+    {%- endif -%}
+    {%- if product.description != blank -%}
+      <p class="pl-combo__inc">{{ product.description | strip_html | truncate: 180 }}</p>
+    {%- endif -%}
+    <div class="pl-combo__prow">
+      {% render 'purelane-price', product: product, show_save_amount: true %}
+    </div>
+    <div class="pl-combo__fine">Inclusive of all taxes · COD available</div>
+    {%- if variant.available -%}
+      <product-form data-section-id="{{ section.id }}" data-hide-errors="true">
+        {%- form 'product', product, id: form_id, class: 'pl-combo__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
+          <button type="submit" name="add" class="pl-btn {% if featured_flag %}pl-btn--primary{% else %}pl-btn--ghost{% endif %}" aria-haspopup="dialog">
+            <span>{{ cta_label | default: 'Shop bundle' }}</span>
+            {% render 'purelane-icon', name: 'arrow' %}
+            <span class="sold-out-message hidden">Sold out</span>
+            {% render 'loading-spinner' %}
+          </button>
+        {%- endform -%}
+      </product-form>
+    {%- else -%}
+      <a class="pl-btn pl-btn--ghost" href="{{ product.url }}">View bundle</a>
+    {%- endif -%}
+  </div>
+</article>

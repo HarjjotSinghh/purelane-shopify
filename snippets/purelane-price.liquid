@@ -1,0 +1,28 @@
+{%- comment -%}
+  Shared price row: current, compare-at, and computed save / percent off.
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+-%}
+{%- if target != blank -%}
+  {%- liquid
+    assign price = target.price
+    assign compare = target.compare_at_price | default: 0
+    assign save = 0
+    assign pct = 0
+    if compare > price
+      assign save = compare | minus: price
+      assign pct = save | times: 100.0 | divided_by: compare | round
+    endif
+  -%}
+  <strong>{{ price | money }}</strong>
+  {%- if compare > price -%}
+    <s>{{ compare | money }}</s>
+    {%- if show_percent and pct > 0 -%}
+      <em>{{ pct }}% off</em>
+    {%- endif -%}
+    {%- if show_save_amount and save > 0 -%}
+      <em>Save {{ save | money }}</em>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,73 @@
+{%- comment -%}
+  Shop grid card. Survives sold-out, missing image, and long titles.
+  Accepts: product, section, index, badge_override
+{%- endcomment -%}
+{%- liquid
+  assign product = product
+  assign badge = badge_override | default: product.metafields.purelane.badge.value
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'pl-atc-' | append: section.id | append: '-' | append: product.id
+  assign delay_class = ''
+  if index == 1
+    assign delay_class = 'pl-rv-d1'
+  elsif index == 2
+    assign delay_class = 'pl-rv-d2'
+  elsif index == 3
+    assign delay_class = 'pl-rv-d3'
+  endif
+-%}
+
+<article class="pl-glass pl-card pl-rv {{ delay_class }}">
+  <a class="pl-card__shot" href="{{ product.url }}">
+    {%- if badge != blank -%}
+      <span class="pl-card__pill">{{ badge }}</span>
+    {%- endif -%}
+    {% render 'purelane-product-media', product: product, sizes: '(min-width: 860px) 22vw, 44vw' %}
+  </a>
+  <h3>
+    <a href="{{ product.url }}">{{ product.title }}</a>
+  </h3>
+  <div class="pl-card__rate">
+    {%- if rating != blank -%}
+      <b>★ {{ rating.rating | round: 1 }}</b>
+      {%- if rating_count != blank -%}
+        · {{ rating_count }} reviews
+      {%- endif -%}
+    {%- else -%}
+      <span>Reviews coming soon</span>
+    {%- endif -%}
+  </div>
+  <div class="pl-card__pr">
+    {% render 'purelane-price', product: product, show_percent: true %}
+  </div>
+  <product-form data-section-id="{{ section.id }}" data-hide-errors="true">
+    {%- form 'product', product, id: form_id, class: 'pl-card__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ variant.id }}"
+        class="product-variant-id"
+        {% unless variant.available %}disabled{% endunless %}
+      >
+      <button
+        type="submit"
+        name="add"
+        class="pl-btn pl-btn--ghost pl-btn--sm"
+        {% unless variant.available %}disabled{% endunless %}
+        {% if variant.available %}aria-haspopup="dialog"{% endif %}
+      >
+        <span>
+          {%- if variant.available -%}
+            Add to cart
+          {%- else -%}
+            Sold out
+          {%- endif -%}
+        </span>
+        <span class="sold-out-message hidden">Sold out</span>
+        {% render 'loading-spinner' %}
+      </button>
+    {%- endform -%}
+  </product-form>
+</article>

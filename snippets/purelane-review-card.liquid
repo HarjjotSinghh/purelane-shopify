@@ -1,0 +1,37 @@
+{%- comment -%}
+  Review card used by the marquee. Accepts a metaobject or block-like hash.
+  Accepts: review (metaobject), headline, quote, author, product_label, rating
+{%- endcomment -%}
+{%- liquid
+  if review != blank
+    assign headline = review.headline.value | default: review.headline
+    assign quote = review.quote.value | default: review.quote
+    assign author = review.author.value | default: review.author
+    assign product_label = review.product_label.value | default: review.product_label
+    assign rating = review.rating.value | default: review.rating | default: 5
+    if review.product.value != blank
+      assign product_label = product_label | default: review.product.value.title
+    endif
+  endif
+  assign stars = ''
+  assign rating_n = rating | plus: 0
+  for i in (1..5)
+    if i <= rating_n
+      assign stars = stars | append: '★'
+    endif
+  endfor
+-%}
+<article class="pl-glass-2 pl-rcard">
+  <div class="pl-stars" aria-label="{{ rating_n }} out of 5 stars">{{ stars }}</div>
+  {%- if headline != blank -%}
+    <h3>{{ headline }}</h3>
+  {%- endif -%}
+  {%- if quote != blank -%}
+    <p>{{ quote }}</p>
+  {%- endif -%}
+  <div class="pl-who">
+    {% render 'purelane-icon', name: 'check' %}
+    {%- if author != blank -%}<b>{{ author }}</b>{%- endif -%}
+    {%- if product_label != blank -%}<span>· {{ product_label }}</span>{%- endif -%}
+  </div>
+</article>

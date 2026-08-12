@@ -1,0 +1,42 @@
+{%- comment -%}
+  Product media with a branded empty state when the merchant has not uploaded an image.
+  Accepts:
+    - product: product object
+    - image: image object (optional override)
+    - class: extra classes
+    - loading: lazy | eager
+    - widths: srcset widths
+    - sizes: sizes attribute
+    - alt: alt override
+{%- endcomment -%}
+{%- liquid
+  assign media = image
+  if media == blank and product != blank
+    assign media = product.featured_media
+  endif
+  assign load = loading | default: 'lazy'
+  assign alt_text = alt | default: media.alt | default: product.title | escape
+-%}
+
+{%- if media != blank -%}
+  <img
+    class="{{ class }}"
+    src="{{ media | image_url: width: 600 }}"
+    srcset="
+      {{ media | image_url: width: 200 }} 200w,
+      {{ media | image_url: width: 400 }} 400w,
+      {{ media | image_url: width: 600 }} 600w,
+      {{ media | image_url: width: 800 }} 800w
+    "
+    sizes="{{ sizes | default: '(min-width: 860px) 25vw, 45vw' }}"
+    alt="{{ alt_text }}"
+    width="{{ media.width }}"
+    height="{{ media.height }}"
+    loading="{{ load }}"
+    decoding="async"
+  >
+{%- else -%}
+  <span class="pl-ph {{ class }}" role="img" aria-label="{{ product.title | default: 'Product' | escape }} — image coming soon">
+    {% render 'purelane-icon', name: 'leaf' %}
+  </span>
+{%- endif -%}

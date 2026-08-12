@@ -1,0 +1,29 @@
+{%- comment -%}
+  Fixed atmospheric background. Rendered once from the hero so other sections
+  can sit on top of it. CSS-only water (no SVG feTurbulence) for Core Web Vitals.
+{%- endcomment -%}
+<purelane-scenes class="pl-scenes" data-d="1" aria-hidden="true">
+  <div class="pl-scene pl-scene--1 is-on" data-scene-layer></div>
+  <div class="pl-scene pl-scene--2" data-scene-layer></div>
+  <div class="pl-scene pl-scene--3" data-scene-layer></div>
+  <div class="pl-scene pl-scene--4" data-scene-layer></div>
+  <div class="pl-water">
+    <div class="pl-caustic"></div>
+    <div class="pl-shafts">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pl-bubbles">
+      <i style="--x:91.9%;--s:6.7px;--dur:21.5s;--dly:19.0s;--drift:-11px"></i>
+      <i style="--x:43.4%;--s:5.7px;--dur:26.8s;--dly:16.1s;--drift:-11px"></i>
+      <i style="--x:96.6%;--s:6.2px;--dur:13.7s;--dly:10.3s;--drift:38px"></i>
+      <i style="--x:6.0%;--s:3.6px;--dur:24.4s;--dly:10.6s;--drift:3px"></i>
+      <i style="--x:70.3%;--s:3.3px;--dur:20.9s;--dly:9.2s;--drift:-39px"></i>
+      <i style="--x:67.7%;--s:4.0px;--dur:27.0s;--dly:16.5s;--drift:-5px"></i>
+      <i style="--x:2.1%;--s:7.1px;--dur:22.0s;--dly:3.1s;--drift:-37px"></i>
+      <i style="--x:69.4%;--s:8.1px;--dur:21.9s;--dly:10.7s;--drift:-24px"></i>
+      <i style="--x:64.1%;--s:8.2px;--dur:17.3s;--dly:9.0s;--drift:2px"></i>
+      <i style="--x:21.8%;--s:7.1px;--dur:15.7s;--dly:18.4s;--drift:-13px"></i>
+    </div>
+  </div>
+  <div class="pl-vig"></div>
+</purelane-scenes>
