@@ -1,0 +1,208 @@
+{{ 'purelane.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign reviews = section.settings.reviews
+  assign block_reviews = section.blocks | where: 'type', 'review'
+-%}
+
+<purelane-reveal class="pl-root pl-sec pl-revband" id="reviews" data-pl-scene="{{ section.settings.scene }}">
+  <div class="pl-wrap">
+    <div class="pl-revhead pl-rv">
+      {%- if section.settings.kicker != blank -%}
+        <span class="pl-kicker">{{ section.settings.kicker }}</span>
+      {%- endif -%}
+      {%- if section.settings.rating_label != blank -%}
+        <span class="pl-agg">
+          <span class="pl-stars" aria-hidden="true">★★★★★</span>
+          <b>{{ section.settings.rating_value }}</b>
+          {{ section.settings.rating_label }}
+        </span>
+      {%- endif -%}
+      {%- if section.settings.homes_label != blank -%}
+        <span class="pl-agg">{{ section.settings.homes_label }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <purelane-marquee class="pl-revrail pl-rv" aria-label="Customer reviews">
+    <div class="pl-revtrack" data-track>
+      {%- if reviews != blank and reviews.size > 0 -%}
+        {%- for review in reviews -%}
+          {% render 'purelane-review-card', review: review %}
+        {%- endfor -%}
+        {%- for review in reviews -%}
+          {% render 'purelane-review-card', review: review %}
+        {%- endfor -%}
+      {%- elsif block_reviews.size > 0 -%}
+        {%- for block in block_reviews -%}
+          <div {{ block.shopify_attributes }}>
+            {% render 'purelane-review-card',
+              headline: block.settings.headline,
+              quote: block.settings.quote,
+              author: block.settings.author,
+              product_label: block.settings.product_label,
+              rating: block.settings.rating
+            %}
+          </div>
+        {%- endfor -%}
+        {%- for block in block_reviews -%}
+          {% render 'purelane-review-card',
+            headline: block.settings.headline,
+            quote: block.settings.quote,
+            author: block.settings.author,
+            product_label: block.settings.product_label,
+            rating: block.settings.rating
+          %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </purelane-marquee>
+</purelane-reveal>
+
+{% schema %}
+{
+  "name": "Purelane reviews",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "That's what they said"
+    },
+    {
+      "type": "text",
+      "id": "rating_value",
+      "label": "Aggregate rating",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Rating label",
+      "default": "from 8,000+ reviews"
+    },
+    {
+      "type": "text",
+      "id": "homes_label",
+      "label": "Social proof",
+      "default": "Loved by 12 lakh+ homes"
+    },
+    {
+      "type": "metaobject_list",
+      "id": "reviews",
+      "label": "Reviews",
+      "metaobject_type": "purelane_review",
+      "limit": 12,
+      "info": "Create the purelane_review metaobject first. Blocks below are a fallback."
+    },
+    {
+      "type": "select",
+      "id": "scene",
+      "label": "Background depth",
+      "options": [
+        { "value": "1", "label": "Shallow" },
+        { "value": "2", "label": "Mid" },
+        { "value": "3", "label": "Deep" },
+        { "value": "4", "label": "Deepest" }
+      ],
+      "default": "1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "label": "Stars"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline",
+          "default": "Works like a charm"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Anita"
+        },
+        {
+          "type": "text",
+          "id": "product_label",
+          "label": "Product label",
+          "default": "Laundry detergent"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "headline": "Works like a charm",
+            "quote": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "author": "Anita",
+            "product_label": "Laundry detergent"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "headline": "Best dishwash ever",
+            "quote": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "author": "Priya",
+            "product_label": "Dishwash gel"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "headline": "Great product, great packaging",
+            "quote": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "product_label": "Liquid handwash"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "headline": "Dog friendly",
+            "quote": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "author": "Rohit S.",
+            "product_label": "Floor cleaner"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "headline": "Sparkling taps again",
+            "quote": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "author": "Verified buyer",
+            "product_label": "Tap cleaner"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

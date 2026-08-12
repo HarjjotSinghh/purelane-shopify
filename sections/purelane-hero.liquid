@@ -1,0 +1,277 @@
+{{ 'purelane.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{% render 'purelane-scenes' %}
+
+<purelane-reveal class="pl-root pl-hero" id="top" data-pl-scene="1">
+  <div class="pl-hero-grid">
+    {%- assign badge_blocks = section.blocks | where: 'type', 'badge' -%}
+    {%- if badge_blocks.size > 0 -%}
+      <div class="pl-badges pl-glass-2" aria-label="Product promises">
+        {%- for block in badge_blocks -%}
+          <div class="pl-badge" {{ block.shopify_attributes }}>
+            <span class="pl-badge__icon">{% render 'purelane-icon', name: block.settings.icon %}</span>
+            <span>{{ block.settings.label | newline_to_br }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pl-hero-copy">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="pl-d1 pl-rv is-in">
+          {{ section.settings.heading | newline_to_br }}
+          {%- if section.settings.heading_accent != blank -%}
+            <br><span class="pl-lime">{{ section.settings.heading_accent }}</span>
+          {%- endif -%}
+        </h1>
+      {%- endif -%}
+      <div class="pl-rule pl-rv pl-rv-d1 is-in">
+        <i></i>
+        {% render 'purelane-icon', name: 'leaf' %}
+        <i></i>
+      </div>
+      {%- if section.settings.lede != blank -%}
+        <p class="pl-lede pl-rv pl-rv-d2 is-in">{{ section.settings.lede }}</p>
+      {%- endif -%}
+      <div class="pl-hero-cta pl-rv pl-rv-d3 is-in">
+        {%- if section.settings.cta_primary_label != blank -%}
+          <a class="pl-btn pl-btn--primary" href="{{ section.settings.cta_primary_link | default: '#shop' }}">
+            {{ section.settings.cta_primary_label }}
+            {% render 'purelane-icon', name: 'arrow' %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.cta_secondary_label != blank -%}
+          <a class="pl-btn pl-btn--ghost" href="{{ section.settings.cta_secondary_link }}">
+            {{ section.settings.cta_secondary_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if badge_blocks.size > 0 -%}
+        <div class="pl-badgestrip pl-rv pl-rv-d4 is-in">
+          {%- for block in badge_blocks -%}
+            <div class="pl-glass-2">
+              {% render 'purelane-icon', name: block.settings.icon %}
+              {{ block.settings.label | replace: '<br>', ' ' | strip_html }}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- assign slide_blocks = section.blocks | where: 'type', 'slide' -%}
+    {%- if slide_blocks.size > 0 -%}
+      <div class="pl-hero-prod">
+        <purelane-hero-stage
+          data-interval="{{ section.settings.autoplay_ms }}"
+          aria-roledescription="carousel"
+          aria-label="Featured offers"
+        >
+          <div class="pl-hstage">
+          {%- for block in slide_blocks -%}
+            {%- liquid
+              assign products = '' | split: ''
+              if block.settings.product_1 != blank
+                assign products = products | concat: block.settings.product_1
+              endif
+            -%}
+            {%- capture slide_count -%}
+              {%- assign n = 0 -%}
+              {%- if block.settings.product_1 != blank -%}{%- assign n = n | plus: 1 -%}{%- endif -%}
+              {%- if block.settings.product_2 != blank -%}{%- assign n = n | plus: 1 -%}{%- endif -%}
+              {%- if block.settings.product_3 != blank -%}{%- assign n = n | plus: 1 -%}{%- endif -%}
+              {{- n -}}
+            {%- endcapture -%}
+            {%- assign n = slide_count | plus: 0 -%}
+            {%- if n == 0 -%}{%- assign n = 1 -%}{%- endif -%}
+            {%- assign offer = block.settings.offer_product | default: block.settings.product_1 -%}
+            <div
+              class="pl-hslide pl-hslide--{{ n }}{% if forloop.first %} is-on{% endif %}"
+              data-slide
+              {{ block.shopify_attributes }}
+              {% unless forloop.first %}aria-hidden="true"{% endunless %}
+            >
+              {%- if block.settings.product_1 != blank -%}
+                <span class="pl-hp pl-hp--a pl-delay-1">
+                  {% render 'purelane-product-media', product: block.settings.product_1, loading: 'eager', sizes: '(min-width: 900px) 28vw, 70vw' %}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.product_2 != blank -%}
+                <span class="pl-hp pl-hp--b pl-delay-2">
+                  {% render 'purelane-product-media', product: block.settings.product_2, loading: 'eager', sizes: '(min-width: 900px) 28vw, 70vw' %}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.product_3 != blank -%}
+                <span class="pl-hp pl-hp--c pl-delay-3">
+                  {% render 'purelane-product-media', product: block.settings.product_3, loading: 'eager', sizes: '(min-width: 900px) 28vw, 70vw' %}
+                </span>
+              {%- endif -%}
+              {%- if offer != blank -%}
+                <div class="pl-glass-2 pl-ptag">
+                  {%- if block.settings.label != blank -%}
+                    <span class="pl-lbl">{{ block.settings.label }}</span>
+                  {%- endif -%}
+                  <span class="pl-val">
+                    {% if n == 1 %}
+                      {% render 'purelane-price', product: offer, show_percent: true %}
+                    {% else %}
+                      {% render 'purelane-price', product: offer, show_save_amount: true %}
+                    {% endif %}
+                  </span>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+          </div>
+          {%- if slide_blocks.size > 1 -%}
+            <div class="pl-hdots" role="tablist" aria-label="Offer slides">
+              {%- for block in slide_blocks -%}
+                <button
+                  type="button"
+                  data-dot
+                  role="tab"
+                  class="{% if forloop.first %}is-on{% endif %}"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  aria-label="Show offer {{ forloop.index }}"
+                ></button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </purelane-hero-stage>
+      </div>
+    {%- endif -%}
+  </div>
+</purelane-reveal>
+
+{% schema %}
+{
+  "name": "Purelane hero",
+  "tag": "section",
+  "class": "section pl-hero-section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean\nThat"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Accent line",
+      "default": "Lasts"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Lede",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary button",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary button",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_ms",
+      "min": 2500,
+      "max": 8000,
+      "step": 100,
+      "unit": "ms",
+      "label": "Slide interval",
+      "default": 3800
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Promise badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "ban", "label": "No chemicals" }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "textarea",
+          "id": "label",
+          "label": "Label",
+          "default": "Plant powered"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Offer slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Price tag label",
+          "default": "Single bottle"
+        },
+        {
+          "type": "product",
+          "id": "offer_product",
+          "label": "Price source",
+          "info": "Uses this product's price and compare-at. Create bundle SKUs for 2-pack / 3-pack offers."
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane hero",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "leaf", "label": "Plant\npowered" } },
+        { "type": "badge", "settings": { "icon": "shield", "label": "Safe for\nkids & pets" } },
+        { "type": "badge", "settings": { "icon": "ban", "label": "Zero harsh\nchemicals" } },
+        { "type": "slide", "settings": { "label": "Single bottle" } },
+        { "type": "slide", "settings": { "label": "Any 2 products" } },
+        { "type": "slide", "settings": { "label": "Any 3 products" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
