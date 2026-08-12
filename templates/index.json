@@ -1,210 +1,361 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "purelane_hero": {
+      "type": "purelane-hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "badge_leaf": {
+          "type": "badge",
           "settings": {
-            "heading": "Image banner",
-            "heading_size": "h0"
+            "icon": "leaf",
+            "label": "Plant\npowered"
           }
         },
-        "text": {
-          "type": "text",
+        "badge_shield": {
+          "type": "badge",
           "settings": {
-            "text": "Give customers details about the banner image(s) or content on the template.",
-            "text_style": "body"
+            "icon": "shield",
+            "label": "Safe for\nkids & pets"
           }
         },
-        "button": {
-          "type": "buttons",
+        "badge_ban": {
+          "type": "badge",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "icon": "ban",
+            "label": "Zero harsh\nchemicals"
+          }
+        },
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "label": "Single bottle",
+            "offer_product": "",
+            "product_1": "",
+            "product_2": "",
+            "product_3": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "label": "Any 2 products",
+            "offer_product": "",
+            "product_1": "",
+            "product_2": "",
+            "product_3": ""
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "label": "Any 3 products",
+            "offer_product": "",
+            "product_1": "",
+            "product_2": "",
+            "product_3": ""
           }
         }
       },
       "block_order": [
-        "heading",
-        "text",
-        "button"
+        "badge_leaf",
+        "badge_shield",
+        "badge_ban",
+        "slide_1",
+        "slide_2",
+        "slide_3"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "heading": "Clean\nThat",
+        "heading_accent": "Lasts",
+        "lede": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.",
+        "cta_primary_label": "Shop now",
+        "cta_primary_link": "#shop",
+        "cta_secondary_label": "How it works",
+        "cta_secondary_link": "#shop",
+        "autoplay_ms": 3800
       }
     },
-    "rich_text": {
-      "type": "rich-text",
+    "purelane_reviews": {
+      "type": "purelane-reviews",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "rev_anita": {
+          "type": "review",
           "settings": {
-            "heading": "Talk about your brand",
-            "heading_size": "h1"
+            "rating": 5,
+            "headline": "Works like a charm",
+            "quote": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "author": "Anita",
+            "product_label": "Laundry detergent"
           }
         },
-        "text": {
-          "type": "text",
+        "rev_priya": {
+          "type": "review",
           "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.<\/p>"
+            "rating": 5,
+            "headline": "Best dishwash ever",
+            "quote": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "author": "Priya",
+            "product_label": "Dishwash gel"
+          }
+        },
+        "rev_sunita": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "headline": "Great product, great packaging",
+            "quote": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "product_label": "Liquid handwash"
+          }
+        },
+        "rev_rohit": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "headline": "Dog friendly",
+            "quote": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "author": "Rohit S.",
+            "product_label": "Floor cleaner"
+          }
+        },
+        "rev_verified": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "headline": "Sparkling taps again",
+            "quote": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "author": "Verified buyer",
+            "product_label": "Tap cleaner"
           }
         }
       },
       "block_order": [
-        "heading",
-        "text"
+        "rev_anita",
+        "rev_priya",
+        "rev_sunita",
+        "rev_rohit",
+        "rev_verified"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 0
+        "kicker": "That's what they said",
+        "rating_value": "4.8",
+        "rating_label": "from 8,000+ reviews",
+        "homes_label": "Loved by 12 lakh+ homes",
+        "scene": "1"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "purelane_shop": {
+      "type": "purelane-shop",
+      "blocks": {
+        "p1": { "type": "product", "settings": { "product": "", "badge": "Best seller" } },
+        "p2": { "type": "product", "settings": { "product": "", "badge": "Best seller" } },
+        "p3": { "type": "product", "settings": { "product": "", "badge": "Top rated" } },
+        "p4": { "type": "product", "settings": { "product": "", "badge": "New" } },
+        "p5": { "type": "product", "settings": { "product": "", "badge": "Best seller" } },
+        "p6": { "type": "product", "settings": { "product": "", "badge": "Best seller" } },
+        "p7": { "type": "product", "settings": { "product": "", "badge": "Top rated" } },
+        "p8": { "type": "product", "settings": { "product": "", "badge": "New" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "collection": "all",
+        "kicker": "Bestsellers",
+        "heading": "Loved by 30,000 homes",
+        "collection": "",
         "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "show_view_all": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 28,
-        "padding_bottom": 36
+        "scene": "3"
       }
     },
-    "collage": {
-      "type": "collage",
+    "purelane_combos": {
+      "type": "purelane-combos",
       "blocks": {
-        "collection-0": {
-          "type": "collection",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "product": {
-          "type": "product",
+        "c1": {
+          "type": "combo",
           "settings": {
             "product": "",
-            "second_image": false
+            "featured": false,
+            "flag": "Most popular",
+            "save_label": "",
+            "item_1": "",
+            "caption_1": "Cuts grease instantly",
+            "item_2": "",
+            "caption_2": "Squeaky clean dishes",
+            "item_3": "",
+            "caption_3": "Melts hard water stains",
+            "item_4": "",
+            "caption_4": "",
+            "item_5": "",
+            "caption_5": ""
           }
         },
-        "collection-1": {
-          "type": "collection",
+        "c2": {
+          "type": "combo",
           "settings": {
-            "collection": ""
+            "product": "",
+            "featured": false,
+            "flag": "",
+            "save_label": "",
+            "item_1": "",
+            "caption_1": "Removes tough stains & odour",
+            "item_2": "",
+            "caption_2": "Softens & freshens every wash",
+            "item_3": "",
+            "caption_3": "Deep-cleans your machine",
+            "item_4": "",
+            "caption_4": "",
+            "item_5": "",
+            "caption_5": ""
+          }
+        },
+        "c3": {
+          "type": "combo",
+          "settings": {
+            "product": "",
+            "featured": true,
+            "flag": "Best value",
+            "save_label": "Biggest saving",
+            "item_1": "",
+            "caption_1": "Cuts grease instantly",
+            "item_2": "",
+            "caption_2": "Kills 99.9% germs",
+            "item_3": "",
+            "caption_3": "Gentle hydration for hands",
+            "item_4": "",
+            "caption_4": "",
+            "item_5": "",
+            "caption_5": ""
+          }
+        },
+        "c4": {
+          "type": "combo",
+          "settings": {
+            "product": "",
+            "featured": false,
+            "flag": "",
+            "save_label": "",
+            "item_1": "",
+            "caption_1": "Kills 99.9% germs",
+            "item_2": "",
+            "caption_2": "Melts hard water stains",
+            "item_3": "",
+            "caption_3": "Scrubs away soap scum",
+            "item_4": "",
+            "caption_4": "",
+            "item_5": "",
+            "caption_5": ""
+          }
+        },
+        "c5": {
+          "type": "combo",
+          "settings": {
+            "product": "",
+            "featured": false,
+            "flag": "",
+            "save_label": "",
+            "item_1": "",
+            "caption_1": "Melts hard water stains",
+            "item_2": "",
+            "caption_2": "Fights limescale in the bowl",
+            "item_3": "",
+            "caption_3": "",
+            "item_4": "",
+            "caption_4": "",
+            "item_5": "",
+            "caption_5": ""
           }
         }
       },
-      "block_order": [
-        "collection-0",
-        "product",
-        "collection-1"
-      ],
+      "block_order": ["c1", "c2", "c3", "c4", "c5"],
       "settings": {
-        "heading": "Multimedia collage",
-        "heading_size": "h2",
-        "desktop_layout": "left",
-        "mobile_layout": "collage",
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "kicker": "Pre-built to save you money",
+        "heading": "Best selling combos",
+        "lede": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own.",
+        "cta_label": "Shop bundle",
+        "show_swipe_cue": true,
+        "swipe_label": "Swipe for more combos",
+        "note": "Tapping \"Shop bundle\" adds the combo to cart. You can still edit the cart before you pay.",
+        "scene": "3"
       }
     },
-    "video": {
-      "type": "video",
-      "settings": {
-        "heading": "",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "heading_size": "h1",
-        "description": "",
-        "full_width": false,
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn": {
-      "type": "multicolumn",
+    "purelane_bundles": {
+      "type": "purelane-bundles",
       "blocks": {
-        "column1": {
-          "type": "column",
+        "t2": {
+          "type": "tier",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "tag": "Starter",
+            "quantity": 2,
+            "quantity_label": "Products",
+            "offer_product": "",
+            "per_product_label": "",
+            "featured": false,
+            "feature_1": "Pick any two products",
+            "feature_2": "Free shipping across India",
+            "feature_3": "",
+            "cta_label": "Build this box",
+            "cta_link": "#shop",
+            "product_1": "",
+            "product_2": "",
+            "product_3": "",
+            "product_4": "",
+            "product_5": ""
           }
         },
-        "column2": {
-          "type": "column",
+        "t3": {
+          "type": "tier",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "tag": "Most popular",
+            "quantity": 3,
+            "quantity_label": "Products",
+            "offer_product": "",
+            "per_product_label": "",
+            "featured": true,
+            "feature_1": "Pick any three products",
+            "feature_2": "Covers kitchen and laundry",
+            "feature_3": "Free shipping across India",
+            "cta_label": "Build this box",
+            "cta_link": "#shop",
+            "product_1": "",
+            "product_2": "",
+            "product_3": "",
+            "product_4": "",
+            "product_5": ""
           }
         },
-        "column3": {
-          "type": "column",
+        "t5": {
+          "type": "tier",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "tag": "Whole home",
+            "quantity": 5,
+            "quantity_label": "Products",
+            "offer_product": "",
+            "per_product_label": "",
+            "featured": false,
+            "feature_1": "Pick any five products",
+            "feature_2": "Every room in one order",
+            "feature_3": "Free shipping across India",
+            "cta_label": "Build this box",
+            "cta_link": "#shop",
+            "product_1": "",
+            "product_2": "",
+            "product_3": "",
+            "product_4": "",
+            "product_5": ""
           }
         }
       },
-      "block_order": [
-        "column1",
-        "column2",
-        "column3"
-      ],
+      "block_order": ["t2", "t3", "t5"],
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "third",
-        "image_ratio": "adapt",
-        "columns_desktop": 3,
-        "column_alignment": "center",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "swipe_on_mobile": false,
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "kicker": "Build your bundle",
+        "heading": "One box. Every room.",
+        "lede": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way.",
+        "scene": "3"
       }
     }
   },
   "order": [
-    "image_banner",
-    "rich_text",
-    "featured_collection",
-    "collage",
-    "video",
-    "multicolumn"
+    "purelane_hero",
+    "purelane_reviews",
+    "purelane_combos",
+    "purelane_bundles",
+    "purelane_shop"
   ]
 }
